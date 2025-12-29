@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Aseret ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff6f91, #ff9a9e);
+    overflow: hidden;
+}
+
+.contenedor {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.carta {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+    padding: 28px;
+    border-radius: 28px;
+    max-width: 440px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.45);
+    animation: aparecer 2s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.nombre {
+    font-size: 2.8em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.fecha {
+    font-size: 1em;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+img {
+    width: 100%;
+    border-radius: 22px;
+    margin-bottom: 18px;
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+.corazon {
+    font-size: 2.7em;
+    animation: latido 1s infinite;
+    margin-top: 10px;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+button {
+    margin-top: 18px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #ff2f68;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff004c;
+}
+
+/* Corazones flotando */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: flotar linear infinite;
+    color: rgba(255,255,255,0.85);
+}
+
+@keyframes flotar {
+    from { transform: translateY(0); }
+    to { transform: translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <div class="carta">
+
+        <div class="nombre">Aseret ❤️</div>
+        <div class="fecha">18 de noviembre de 2025</div>
+
+        <img src="foto.jpg" alt="Nosotros">
+
+        <p>
+            Los momentos que pasamos juntos son lo mejor del mundo.
+            Cada risa, cada abrazo y cada mirada a tu lado
+            son recuerdos que guardo como lo más valioso que tengo.
+        </p>
+
+        <p>
+            Me encantan tus ojos, tu sonrisa,
+            tu forma de ser y absolutamente todo de ti.
+            Eres esa persona que llegó a mi vida
+            para hacerla más bonita de lo que jamás imaginé.
+        </p>
+
+        <p>
+            No importa el lugar ni el momento,
+            mientras sea contigo, siempre es perfecto.
+            Gracias por ser tú y por estar conmigo.
+        </p>
+
+        <p><strong>Te amo hoy, mañana y siempre 💕</strong></p>
+
+        <div class="corazon">💖</div>
+
+        <button onclick="document.getElementById('musica').play()">
+            ▶ Reproducir nuestra canción
+        </button>
+
+        <audio id="musica" loop>
+            <source src="musica.mp3" type="audio/mpeg">
+        </audio>
+
+    </div>
+</div>
+
+<script>
+for(let i = 0; i < 35; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
